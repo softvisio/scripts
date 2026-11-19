@@ -122,7 +122,7 @@ function _setup_host_vm() {
 
     # install postgresql client
     apt-get install -y \
-        postgresql-client-18
+        postgresql-client-19
 
     # install docker
     apt-get install -y \

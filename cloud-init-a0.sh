@@ -13,7 +13,7 @@ apt-get install -y \
     git-crypt
 
 apt-get install -y \
-    postgresql-client-18
+    postgresql-client-19
 
 # add gpg deployment key
 script=$(curl -fsS "https://raw.githubusercontent.com/zdm/dotfiles-public/main/gpg/restore-deployment@softvisio.net.sh") && bash <(echo "$script")
