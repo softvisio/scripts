@@ -16,17 +16,23 @@ npm install --global \
 npm update --global --dangerously-allow-all-scripts --force
 
 # link packages globally
-pushd /var/local/softvisio/zcli
-npm link --dangerously-allow-all-scripts --force
-popd
+if [ -d /var/local/softvisio/zcli ]; then
+    pushd /var/local/softvisio/zcli
+    npm link --dangerously-allow-all-scripts --force
+    popd
+fi
 
-pushd /var/local/corejslib/core
-npm link --dangerously-allow-all-scripts --force
-popd
+if [ -d /var/local/corejslib/core ]; then
+    pushd /var/local/corejslib/core
+    npm link --dangerously-allow-all-scripts --force
+    popd
+fi
 
-pushd /var/local/zdm/ztools
-npm link --dangerously-allow-all-scripts --force
-popd
+if [ -d /var/local/zdm/ztools ]; then
+    pushd /var/local/zdm/ztools
+    npm link --dangerously-allow-all-scripts --force
+    popd
+fi
 
 # clear npm cache
 npm cache clean --force
