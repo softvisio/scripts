@@ -8,6 +8,7 @@ trap 'echo "⚠  Error ($0:$LINENO, exit code: $?): $BASH_COMMAND" >&2' ERR
 
 die() {
     echo "$1" >&2
+
     exit 1
 }
 
@@ -32,7 +33,10 @@ is_installed "$lts_version" || update_lts=1
 is_installed "$latest_version" || update_latest=1
 
 if ((!update_lts && !update_latest)); then
-    echo "Node is up to date: LTS $lts_version, latest $latest_version"
+    echo "LTS: $lts_version"
+    echo "Latest: $latest_version"
+    echo "Node is up to date"
+
     exit 0
 fi
 
@@ -55,6 +59,7 @@ if ((update_lts)); then
     fnm uninstall lts-latest || true
     fnm install --use --lts
 
+    # setup-node
     script=$(curl -fsS "https://raw.githubusercontent.com/softvisio/scripts/main/setup-node.sh")
     bash <(echo "$script")
 fi
